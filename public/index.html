@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chandan AI Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101323;color:white;font-family:Arial,sans-serif}
+header{padding:22px;background:#191f36;text-align:center}
+header h1{color:#a78bfa;margin:5px}
+header p{color:#cbd5e1}
+.container{padding:18px;max-width:650px;margin:auto}
+.card{background:#1c2440;padding:18px;border-radius:16px;margin:15px 0}
+h2{font-size:19px;color:#c4b5fd}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tool{background:#293454;padding:18px 8px;border-radius:12px;text-align:center}
+input,textarea{width:100%;padding:13px;margin:10px 0;background:#111827;color:white;border:1px solid #64748b;border-radius:9px}
+button{background:#7c3aed;color:white;border:0;border-radius:9px;padding:13px;width:100%;font-size:15px;margin-top:8px}
+button:active{background:#5b21b6}
+#preview{max-width:100%;margin-top:12px;border-radius:12px;display:none}
+footer{text-align:center;color:#94a3b8;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<h1>✨ Chandan AI Studio</h1>
+<p>आपका अपना AI क्रिएशन स्टूडियो</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>🚀 AI Tools</h2>
+<div class="tools">
+<div class="tool">🎨<br>AI Photo</div>
+<div class="tool">🔄<br>Photo Replace</div>
+<div class="tool">🎬<br>AI Video</div>
+<div class="tool">🖼️<br>Photo Editing</div>
+<div class="tool">📝<br>AI Script</div>
+<div class="tool">🎭<br>Character Replace</div>
+</div>
+</div>
+
+<div class="card">
+<h2>📸 Photo Upload</h2>
+<input type="file" id="photo" accept="image/*">
+<img id="preview">
+<h2>अपना AI Prompt लिखें</h2>
+<textarea id="prompt" rows="4" placeholder="बताइए फोटो या वीडियो में क्या बदलाव करना है..."></textarea>
+<button onclick="makePrompt()">✨ Prompt तैयार करें</button>
+<button onclick="copyPrompt()">📋 Prompt Copy करें</button>
+<p id="message"></p>
+</div>
+
+<div class="card">
+<h2>🎥 Video Studio</h2>
+<textarea id="videoPrompt" rows="3" placeholder="अपने वीडियो का आइडिया लिखें..."></textarea>
+<button onclick="videoMessage()">वीडियो निर्देश तैयार करें</button>
+<p id="videoMessage"></p>
+</div>
+
+</div>
+
+<footer>© 2026 Chandan AI Studio</footer>
+
+<script>
+let finalPrompt="";
+
+document.getElementById("photo").onchange=function(){
+const file=this.files[0];
+if(file){
+const img=document.getElementById("preview");
+img.src=URL.createObjectURL(file);
+img.style.display="block";
+}
+};
+
+function makePrompt(){
+finalPrompt=document.getElementById("prompt").value;
+document.getElementById("message").innerText=
+finalPrompt ? "आपका Prompt तैयार है!" : "पहले Prompt लिखें।";
+}
+
+function copyPrompt(){
+if(!finalPrompt){
+makePrompt();
+return;
+}
+navigator.clipboard.writeText(finalPrompt)
+.then(()=>document.getElementById("message").innerText="Prompt Copy हो गया!")
+.catch(()=>document.getElementById("message").innerText="कॉपी नहीं हुआ।");
+}
+
+function videoMessage(){
+const p=document.getElementById("videoPrompt").value;
+document.getElementById("videoMessage").innerText=
+p ? "वीडियो का आइडिया तैयार है। AI वीडियो सेवा जोड़ना बाकी है।" : "पहले वीडियो का आइडिया लिखें।";
+}
+</script>
+</body>
+  </html>
+  
